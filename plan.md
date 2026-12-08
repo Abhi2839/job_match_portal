@@ -8,17 +8,17 @@
 - [x] Add Docker Compose services for the API, Kafka, Redis, Postgres, and MLflow.
 - [x] Document local setup and service startup instructions.
 
-**Milestone:** Implemented. Compose configuration and the API health check test pass. Live container startup remains unverified because the Docker Engine is not running in this environment.
+**Milestone:** Implemented. Compose configuration and the API health check test pass; live Compose startup was verified during Phase 2.
 
 ## Phase 2: Upload API and persistence
 
-- [ ] Define request and response schemas for CVs, JDs, and match results.
-- [ ] Implement CV and JD upload endpoints with file type and size validation.
-- [ ] Store uploaded documents and persist document metadata and processing status.
-- [ ] Publish `cv.uploaded` and `jd.created` events after successful persistence.
-- [ ] Add API smoke tests for successful uploads and invalid files.
+- [x] Define request and response schemas for CVs, JDs, and match results.
+- [x] Implement CV and JD upload endpoints with file type and size validation.
+- [x] Store uploaded documents and persist document metadata and processing status.
+- [x] Publish `cv.uploaded` and `jd.created` events after successful persistence.
+- [x] Add API smoke tests for successful uploads and invalid files.
 
-**Milestone:** Uploads are stored, tracked, and represented by Kafka events.
+**Milestone:** Implemented. Upload, persistence, and validation tests pass; Compose services and the API health check are verified locally.
 
 ## Phase 3: Document parsing and skills
 

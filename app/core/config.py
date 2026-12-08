@@ -1,5 +1,6 @@
 from functools import lru_cache
 
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -13,6 +14,8 @@ class Settings(BaseSettings):
         "postgresql+psycopg://jobmatch:replace-this-password@localhost:5432/job_matching"
     )
     mlflow_tracking_uri: str = "http://localhost:5000"
+    upload_dir: str = "data/raw"
+    max_upload_size_bytes: int = Field(default=10 * 1024 * 1024, gt=0)
 
     model_config = SettingsConfigDict(
         env_file=".env",
