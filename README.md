@@ -14,7 +14,7 @@ An event-driven service for parsing candidate CVs and job descriptions, then ret
 2. Start the API and infrastructure:
 
    ```powershell
-   docker compose -f infra/docker-compose.yml up --build -d
+   docker compose --env-file .env -f infra/docker-compose.yml up --build -d
    ```
 
 3. Check the API:
@@ -35,7 +35,18 @@ An event-driven service for parsing candidate CVs and job descriptions, then ret
    | PostgreSQL | `localhost:5432` |
    | MLflow | <http://localhost:5000> |
 
-Stop the services with `docker compose -f infra/docker-compose.yml down`. Add `-v` only when intentionally removing local service volumes and their data.
+## Upload documents
+
+The API accepts CVs and job descriptions as multipart form uploads. PDF and DOCX content is validated, files are limited to 10 MiB by default, stored under a generated safe filename, and recorded in PostgreSQL before a Kafka event is published.
+
+```powershell
+curl.exe -F "file=@C:\path\to\candidate.pdf" http://localhost:8000/cvs
+curl.exe -F "file=@C:\path\to\job-description.docx" http://localhost:8000/jds
+```
+
+Successful requests return `201 Created` with a document ID and `pending` status. If Kafka is unavailable after the document is persisted, the API returns `503` and includes the stored document ID with an `event_pending` status in the database. `MAX_UPLOAD_SIZE_BYTES` configures the upload limit.
+
+Stop the services with `docker compose --env-file .env -f infra/docker-compose.yml down`. Add `-v` only when intentionally removing local service volumes and their data.
 
 ## Python development
 
