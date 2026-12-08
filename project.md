@@ -33,7 +33,7 @@ Kafka and Redis are infrastructure dependencies, not part of the NLP modules. Th
 
 | Area | Responsibility |
 | --- | --- |
-| `app/` | FastAPI startup, API routes and schemas, configuration, logging, file storage, and event publishing. |
+| `app/` | FastAPI startup, validated CV/JD upload routes and schemas, SQLAlchemy metadata persistence, configuration, logging, file storage, and Kafka event publishing. |
 | `workers/` | Kafka consumers for parsing and matching, event idempotency, retries, and dead-letter routing. |
 | `nlp/` | PDF/DOCX text extraction, CV section splitting, skill extraction using a taxonomy, and embeddings. |
 | `ml/` | Feature construction, shared scoring, baseline and trained models, evaluation, and candidate retrieval. |
